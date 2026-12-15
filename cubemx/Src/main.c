@@ -22,6 +22,9 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "boot_checks.h"
+#if defined(SAFETY_FDCAN_LOOPBACK_TEST)
+#include "can_selftest.h"
+#endif
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -131,6 +134,11 @@ int main(void)
    * boot_can_fault() (no reset: the rt-core inputs stay invalid and the D-042 own-IMU
    * fallback and the blind spot keep running). */
   (void)boot_fdcan_start(&hfdcan1, BOOT_FDCAN1_EXPECTED_BPS);
+#endif
+#if defined(SAFETY_FDCAN_LOOPBACK_TEST)
+  /* Bench only (tests/bench/fdcan_loopback.md): FDCAN1 internal loopback through the hal/can
+   * port, result in can_selftest_result. Not in a normal image. */
+  can_selftest_run();
 #endif
   /* USER CODE END 2 */
 

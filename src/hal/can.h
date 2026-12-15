@@ -20,8 +20,9 @@
  *     overflow the QM FIFO, never the safety one. Both FIFOs run in blocking mode (RXGFC
  *     F0OM/F1OM = 0): a full FIFO drops the NEWEST frame, which E2E sees as a counter gap
  *     (never an overwritten, silently newer frame), and reports "message lost" (RFxL);
- *     hal_can_rx_lost() returns that count (cumulative since
- *     hal_can_init(), saturating). Which frame is lost is not relied on: the missing frame
+ *     hal_can_rx_lost() counts those reports (cumulative since hal_can_init(), saturating;
+ *     RFxL is a flag, so the count is a lower bound of the frames lost and any increase means
+ *     at least one). Which frame is lost is not relied on: the missing frame
  *     shows up as an E2E counter gap or a timeout.
  *  2. Frame format (MAJOR-1 b). Classic CAN only. Remote-request frames and FD frames must
  *     be rejected by the peripheral (global filter: reject remote frames, FD operation off);
@@ -40,8 +41,9 @@
  *     bus-off are bus conditions the node cannot locate (a missing ACK looks the same),
  *     the other two are local faults.
  *  6. Bus-off (MINOR-R2-3). Recovery is automatic and never waits on rt-core or on any other
- *     node: the peripheral restarts itself after a bounded backoff (the cap is Q-038, 1 s up
- *     to 30 s provisional) and never stays off for good. After recovery RX resumes through
+ *     node: the peripheral restarts itself after a bounded backoff (hal/can_recovery.h: first
+ *     step 100 ms PROVISIONAL, cap 2 s per D-139, which resolved Q-038) and never stays off
+ *     for good. After recovery RX resumes through
  *     the E2E INITIAL state and the D-101 item 4 return rule in the consumers, nothing here
  *     replays or hides the gap. hal_can_bus_off_count() counts bus-off episodes (diagnosis
  *     only, never a decision input).
