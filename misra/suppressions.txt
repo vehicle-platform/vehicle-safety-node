@@ -8,3 +8,8 @@ misra-c2012-21.2:cubemx/User/sbrk_fail.c
 misra-c2012-8.7:cubemx/User/boot_checks.c
 misra-c2012-2.5:cubemx/User/boot_checks.h
 misra-c2012-2.5:src/hal/fault_record.h
+misra-c2012-8.7:cubemx/User/can_port_g4.c
+misra-c2012-8.7:cubemx/User/can_selftest.c
+misra-c2012-5.9:cubemx/User/boot_checks.h
+misra-c2012-2.5:cubemx/User/can_selftest.c
+misra-c2012-2.5:cubemx/User/can_selftest.h

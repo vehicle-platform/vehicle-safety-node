@@ -53,8 +53,17 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     User/boot_checks.c
+    User/can_port_g4.c
     User/sbrk_fail.c
 )
+
+# T13 hal/can: FDCAN1 internal-loopback bring-up test (User/can_selftest.c, main.c USER CODE 2).
+# Off by default; configure with -DSAFETY_FDCAN_LOOPBACK_TEST=ON (tests/bench/fdcan_loopback.md).
+option(SAFETY_FDCAN_LOOPBACK_TEST "Run the FDCAN1 internal-loopback self-test at boot" OFF)
+if(SAFETY_FDCAN_LOOPBACK_TEST)
+    target_sources(${CMAKE_PROJECT_NAME} PRIVATE User/can_selftest.c)
+    target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE SAFETY_FDCAN_LOOPBACK_TEST)
+endif()
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE

@@ -41,6 +41,12 @@ extern "C" {
 
 /* Exported constants --------------------------------------------------------*/
 /* USER CODE BEGIN EC */
+/* Handles defined by the generated main.c, used by the hand-written cubemx/User files. */
+extern FDCAN_HandleTypeDef hfdcan1;
+#if defined(SAFETY_FDCAN_LOOPBACK_TEST)
+/* Bench self-test only: the IWDG refresh belongs to main.c and, from T13, the watchdog module. */
+extern IWDG_HandleTypeDef hiwdg;
+#endif
 
 /* USER CODE END EC */
 
